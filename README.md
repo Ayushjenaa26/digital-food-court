@@ -1,6 +1,12 @@
 # Digital Food Court
 
-A multi-restaurant food court built on the MERN stack. A customer browses several restaurants, puts dishes from **different restaurants into one cart**, pays **once**, and gets **one parent order made of one child order per restaurant**. Every restaurant manages only its own child order, and the customer **collects each order directly from the restaurant that made it**. An admin watches orders, revenue, commission and settlements.
+Digital Food Court is a MERN-stack ordering platform for the food court of a shopping mall or a tech park, where many independent restaurants share one floor and one set of visitors.
+
+Think of lunchtime in a tech park. A team of four sits down together: one wants biryani from Spice Route, one wants momos from Dragon Wok, one wants a pizza from Pizza Piazza. Without this app they queue at three counters and pay three times. With it, one person opens the app, **adds dishes from all three restaurants to a single cart, and pays once**. The app creates **one parent order** (for example `DFC-7K3QX9PA`) made of **one child order per restaurant** (`-1`, `-2`, `-3`).
+
+Each restaurant is its own business with its own kitchen. It sees and manages **only its own child order**: it accepts or rejects it, prepares it, and marks it ready, all independently of the others. Because the restaurants cook at different speeds, there is no shared pickup point. When a restaurant's food is ready the customer is notified and **collects it straight from that restaurant's counter**, quoting the order number. If one restaurant cannot fulfil its part, only that part is refunded, and the other restaurants carry on.
+
+The mall or tech-park operator is the **admin**. They onboard restaurants, set commission rates, and watch orders, revenue, refunds, commission and settlements across the whole food court.
 
 > **Payments are a development-only simulation.** No real money moves, no real payout happens, and settlements are bookkeeping marks only.
 
