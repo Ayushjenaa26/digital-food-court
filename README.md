@@ -249,6 +249,18 @@ npm run test:phase9   # end-to-end journey, edge cases and security checks
 
 Frontend: `cd client && npm run lint && npm run build`.
 
+## AI development experience
+
+This project was built in phases with **Code0** (an AI coding assistant, running in VS Code) as a pair-programming partner. I supplied the requirements for each phase and made the product decisions; Code0 read the existing code, wrote and edited files, ran the app and the tests against the real MongoDB Atlas database, and reported what passed and failed. Five concrete tasks:
+
+1. **Idempotent checkout and simulated payment.** Code0 implemented the checkout service: server-side pricing from MongoDB, a unique `(userId, idempotencyKey)` payment, one pending payment per user, and a MongoDB transaction that creates the parent order and the per-restaurant child orders. It then wrote a concurrency test (the same key sent six times in parallel, and six different keys at once) that proved exactly one order and one charge are created.
+2. **Restaurant order workflow with partial refunds.** It built the status state machine (`PENDING → ACCEPTED → PREPARING → READY_FOR_PICKUP → COMPLETED`, or `REJECTED`) with a conditional-update race guard, the derived parent status, and the refund and commission reversal when one restaurant rejects. Tests check that a rejection never affects the other restaurants.
+3. **Real-time notifications with Socket.IO.** It designed JWT-authenticated sockets with server-assigned rooms, persisted notifications in MongoDB so missed events reappear after reconnecting, and the bell, toast and history UI. It verified the behaviour with scripted socket clients and a headless-Chrome run with several browsers logged in at once.
+4. **Changing the architecture.** When I decided that customers should collect directly from each restaurant, Code0 removed the central-pickup design everywhere: models, APIs, roles, notifications, UI and tests. It also wrote an idempotent migration script for existing data and rewrote the affected test suites.
+5. **QA and security review.** For the final phase it wrote an end-to-end test of the whole journey plus edge cases (failed and duplicate payments, cross-account access, forged tokens, injection payloads). That test found two real defects, which were then fixed: a restaurant that closed after an item was added could still be charged, and `?search[$ne]=x` was not rejected.
+
+**How the AI output was checked.** Nothing was accepted on trust: every phase has a test script in `server/scripts/` that runs against the live API and database (see [Testing](#testing)), and the UI was exercised in a real browser. Secrets stay in the git-ignored `.env`, and design decisions (roles, pickup model, simulated payments) were mine. AI-written code can still contain mistakes, which is why the tests and the review of limitations below matter.
+
 ## Known limitations
 
 * The payment gateway and settlements are simulations by design; there is no real payment provider, payout or refund to a bank.
