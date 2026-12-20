@@ -4,6 +4,28 @@ A multi-restaurant food court built on the MERN stack. A customer browses severa
 
 > **Payments are a development-only simulation.** No real money moves, no real payout happens, and settlements are bookkeeping marks only.
 
+## Demo
+
+Screenshots from the running app (development data, simulated payment).
+
+| Sign in | Admin dashboard |
+|---|---|
+| ![Sign in](docs/screenshots/01-login.png) | ![Admin dashboard](docs/screenshots/02-admin-dashboard.png) |
+
+**Admin: restaurant management** (commission, active switch, last-30-day sales)
+
+![Admin restaurants](docs/screenshots/03-admin-restaurants.png)
+
+**Restaurant: overview and incoming orders** (a restaurant sees only its own order, with the parent order number as the pickup reference)
+
+![Restaurant overview](docs/screenshots/04-restaurant-overview.png)
+![Restaurant orders](docs/screenshots/05-restaurant-orders.png)
+
+**Customer: one cart with items from several restaurants, then one payment and one confirmation with a child order per restaurant**
+
+![Customer cart](docs/screenshots/06-customer-cart.png)
+![Order confirmed](docs/screenshots/07-order-confirmed.png)
+
 ## Contents
 
 1. [Features](#features) · 2. [Pickup workflow](#how-pickup-works) · 3. [Architecture](#architecture) · 4. [Folder structure](#folder-structure) · 5. [Tech stack](#tech-stack) · 6. [Install and run](#install-and-run) · 7. [Environment variables](#environment-variables) · 8. [MongoDB setup](#mongodb-setup) · 9. [Seed data and test accounts](#seed-data-and-test-accounts) · 10. [API](#api) · 11. [Real-time events](#real-time-events) · 12. [Security](#security) · 13. [Testing](#testing) · 14. [Known limitations](#known-limitations)
